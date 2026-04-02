@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>四川步络骞科技有限公司 - AI视觉算法定制专家</title>
+  <style>
+    :root {
+      --primary: #0052CC;
+      --primary-light: #0065FF;
+      --primary-dark: #003D99;
+      --accent: #00B8D9;
+      --bg-dark: #0A0E17;
+      --bg-card: #111827;
+      --text-primary: #FFFFFF;
+      --text-secondary: #94A3B8;
+      --border: #1E293B;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* 导航栏 */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1rem 2rem;
+      background: rgba(10, 14, 23, 0.9);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary-light);
+    }
+
+    /* Hero 区域 */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0, 82, 204, 0.3), transparent),
+        radial-gradient(ellipse 60% 40% at 80% 60%, rgba(0, 184, 217, 0.15), transparent);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      text-align: center;
+      max-width: 900px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      background: rgba(0, 82, 204, 0.15);
+      border: 1px solid rgba(0, 82, 204, 0.3);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, #fff 0%, #94A3B8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      padding: 0.875rem 2rem;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(0, 82, 204, 0.4);
+    }
+
+    .btn-secondary {
+      padding: 0.875rem 2rem;
+      background: transparent;
+      color: white;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary-light);
+      background: rgba(0, 82, 204, 0.1);
+    }
+
+    /* 背景网格 */
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(0, 82, 204, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 82, 204, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
+      pointer-events: none;
+    }
+
+    /* 服务区域 */
+    .services {
+      padding: 6rem 2rem;
+      background: var(--bg-dark);
+      position: relative;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 4rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      padding: 0.375rem 0.75rem;
+      background: rgba(0, 82, 204, 0.1);
+      border-radius: 4px;
+      font-size: 0.8rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+
+    .section-header h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: all 0.3s;
+    }
+
+    .service-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-4px);
+    }
+
+    .service-icon {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .service-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* 技术栈 */
+    .tech {
+      padding: 6rem 2rem;
+      background: linear-gradient(180deg, var(--bg-dark), #0D1421);
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .tech-item {
+      padding: 0.75rem 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      transition: all 0.3s;
+    }
+
+    .tech-item:hover {
+      border-color: var(--primary);
+      color: var(--text-primary);
+    }
+
+    /* 案例展示 */
+    .cases {
+      padding: 6rem 2rem;
+    }
+
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .case-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 16/10;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.5rem;
+      transition: all 0.3s;
+    }
+
+    .case-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.9));
+      z-index: 1;
+    }
+
+    .case-visual {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      opacity: 0.15;
+    }
+
+    .case-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .case-tag {
+      display: inline-block;
+      padding: 0.25rem 0.625rem;
+      background: var(--primary);
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .case-card h3 {
+      font-size: 1.125rem;
+      font-weight: 600;
+    }
+
+    .case-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-4px);
+    }
+
+    /* 联系 */
+    .contact {
+      padding: 6rem 2rem;
+      background: linear-gradient(180deg, #0D1421, var(--bg-dark));
+    }
+
+    .contact-content {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contact-list {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-align: left;
+    }
+
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(0, 82, 204, 0.2);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .contact-item span {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .contact-item strong {
+      display: block;
+      font-size: 1rem;
+      margin-top: 0.25rem;
+    }
+
+    /* 页脚 */
+    footer {
+      padding: 2rem;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+    }
+
+    /* 动画 */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .float {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    /* 响应式 */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      
+      .hero {
+        padding: 6rem 1.5rem 3rem;
+      }
+      
+      .hero h1 {
+        font-size: 2rem;
+      }
+      
+      .services-grid,
+      .cases-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 导航 -->
+  <nav>
+    <div class="logo">
+      <div class="logo-icon">BL</div>
+      <span>步络骞科技</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#services">服务</a></li>
+      <li><a href="#tech">技术</a></li>
+      <li><a href="#cases">案例</a></li>
+      <li><a href="#contact">联系</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="grid-bg"></div>
+    <div class="hero-content">
+      <div class="hero-badge">🤖 AI 定制解决方案专家</div>
+      <h1>垂直领域AI定制<br>YOLO视觉算法专家</h1>
+      <p>专注为工业、安防、医疗、农业等领域提供深度定制的计算机视觉解决方案，让AI技术精准落地您的业务场景</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn-primary">预约咨询</a>
+        <a href="#cases" class="btn-secondary">查看案例</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 服务 -->
+  <section class="services" id="services">
+    <div class="section-header">
+      <div class="section-tag">Services</div>
+      <h2>核心服务</h2>
+      <p>从算法定制到部署落地，提供全流程技术支撑</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🎯</div>
+        <h3>YOLO算法定制</h3>
+        <p>基于YOLOv5-v11全系列，针对您的特定目标检测场景优化模型，提升精度与速度，支持私有化部署</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔧</div>
+        <h3>垂直领域AI定制</h3>
+        <p>结合行业Know-how，为制造业、农业、物流、医疗等定制专属AI解决方案，解决实际业务痛点</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🚀</div>
+        <h3>模型优化加速</h3>
+        <p>模型量化、剪枝、蒸馏、TensorRT加速，降低算力成本，提升推理效率至毫秒级响应</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔄</div>
+        <h3>数据标注与管理</h3>
+        <p>专业标注团队 + 高效标注工具，提供从数据采集、清洗、标注到版本管理的全流程服务</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📦</div>
+        <h3>边缘部署方案</h3>
+        <p>支持NVIDIA Jetson、华为昇腾、Intel NCS等主流边缘设备，让AI算法在端侧高效运行</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💡</div>
+        <h3>技术咨询培训</h3>
+        <p>AI落地路径规划、算法原理培训、团队技术能力建设，提供持续的技术支持</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 技术栈 -->
+  <section class="tech" id="tech">
+    <div class="section-header">
+      <div class="section-tag">Tech Stack</div>
+      <h2>技术栈</h2>
+      <p>主流框架与工具，覆盖AI开发全流程</p>
+    </div>
+    <div class="tech-stack">
+      <div class="tech-item">YOLOv5</div>
+      <div class="tech-item">YOLOv8</div>
+      <div class="tech-item">YOLOv10</div>
+      <div class="tech-item">PyTorch</div>
+      <div class="tech-item">TensorRT</div>
+      <div class="tech-item">OpenCV</div>
+      <div class="tech-item">ONNX</div>
+      <div class="tech-item">Jetson</div>
+      <div class="tech-item">DeepStream</div>
+      <div class="tech-item">Python</div>
+      <div class="tech-item">C++</div>
+      <div class="tech-item">Docker</div>
+      <div class="tech-item">K8s</div>
+      <div class="tech-item">ROS</div>
+    </div>
+  </section>
+
+  <!-- 案例 -->
+  <section class="cases" id="cases">
+    <div class="section-header">
+      <div class="section-tag">Cases</div>
+      <h2>典型案例</h2>
+      <p>已成功落地多个行业的视觉AI项目</p>
+    </div>
+    <div class="cases-grid">
+      <div class="case-card">
+        <div class="case-visual">🏭</div>
+        <div class="case-content">
+          <span class="case-tag">工业检测</span>
+          <h3>PCB板缺陷检测系统</h3>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-visual">🚗</div>
+        <div class="case-content">
+          <span class="case-tag">自动驾驶</span>
+          <h3>车载前方目标检测</h3>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-visual">🌾</div>
+        <div class="case-content">
+          <span class="case-tag">智慧农业</span>
+          <h3>农作物病虫害识别</h3>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-visual">🏥</div>
+        <div class="case-content">
+          <span class="case-tag">医疗影像</span>
+          <h3>医学影像分析辅助</h3>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-visual">🔒</div>
+        <div class="case-content">
+          <span class="case-tag">安防监控</span>
+          <h3>智能周界入侵检测</h3>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-visual">📦</div>
+        <div class="case-content">
+          <span class="case-tag">物流仓储</span>
+          <h3>快递分拣视觉系统</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系 -->
+  <section class="contact" id="contact">
+    <div class="contact-content">
+      <div class="section-header">
+        <div class="section-tag">Contact</div>
+        <h2>联系我们</h2>
+        <p>准备好开始您的AI项目了吗？</p>
+      </div>
+      <div class="contact-list">
+        <div class="contact-item">
+          <div class="contact-icon">🏢</div>
+          <div>
+            <span>公司</span>
+            <strong>四川步络骞科技有限公司</strong>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <span>地址</span>
+            <strong>四川省</strong>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div>
+            <span>邮箱</span>
+            <strong>contact@buluoqian.com</strong>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">💬</div>
+          <div>
+            <span>咨询</span>
+            <strong>欢迎预约技术咨询</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer>
+    <p>© 2026 四川步络骞科技有限公司 版权所有</p>
+  </footer>
+
+  <script>
+    // 简单的滚动动画
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.service-card, .case-card, .tech-item').forEach((el, i) => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = `all 0.5s ease ${i * 0.1}s`;
+      observer.observe(el);
+    });
+
+    // 平滑滚动
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "name": "sales-agent",
+  "version": "1.0.0",
+  "description": "销售客服机器人 + 客户意向追踪 CRM",
+  
+  "scoring": {
+    "price_inquiry": 15,
+    "trial_request": 20,
+    "comparison": -10,
+    "complaint": -20,
+    "contact_share": 25,
+    "file_received": 20,
+    "purchase_intent": 30,
+    "re_visit": 5
+  },
+
+  "thresholds": {
+    "hot": 71,
+    "warm": 31,
+    "cold": 0
+  },
+
+  "reply_delay_ms": 1500,
+  "hot_notify_immediately": true,
+
+  "products": [
+    "AI客服机器人",
+    "清单助手",
+    "销售助手",
+    "客服套餐"
+  ],
+
+  "sales_owner": "包先生",
+
+  "reply_language": "zh-CN"
+}
